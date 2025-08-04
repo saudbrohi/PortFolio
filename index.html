@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Saud Brohi - Web Developer & SEO Writer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* GLOBAL RESET */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background 0.3s, color 0.3s;
+    }
+    :root {
+      --primary: #6c63ff;
+      --secondary: #0088cc;
+      --bg: #ffffff;
+      --text: #000000;
+    }
+    .dark-mode {
+      --bg: #111111;
+      --text: #ffffff;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; }
+    section { padding: 4rem 2rem; }
+    h1, h2, h3 { margin-bottom: 1rem; }
+
+    nav {
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg);
+      padding: 1rem 2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      z-index: 999;
+    }
+
+    .theme-toggle {
+      cursor: pointer;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 6rem 2rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .hero p span {
+      font-weight: 500;
+      border-right: 2px solid #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      display: inline-block;
+      animation: typing 4s steps(30, end) infinite, blink 0.75s step-end infinite;
+    }
+
+    @keyframes typing {
+      0% { width: 0; }
+      50% { width: 100%; }
+      100% { width: 0; }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    .profile-pic {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: contain;
+      border: 4px solid var(--primary);
+      margin: 1rem auto;
+      display: block;
+    }
+
+    .projects {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .project-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      padding: 1.5rem;
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .project-card a {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 8px 16px;
+      background-color: var(--primary);
+      color: white;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+
+    .project-card a:hover {
+      background-color: var(--secondary);
+    }
+
+    .skill {
+      margin-bottom: 1rem;
+    }
+
+    .bar {
+      background: #ddd;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      height: 16px;
+      background: var(--primary);
+      transition: width 2s ease;
+    }
+
+    .social-icons {
+      position: fixed;
+      top: 50%;
+      left: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 0.5rem;
+      z-index: 1000;
+    }
+
+    .social-icons a {
+      background: var(--primary);
+      color: white;
+      padding: 10px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      transform: scale(1.2);
+      background-color: var(--secondary);
+    }
+
+    #scrollBar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 5px;
+      background: var(--secondary);
+      z-index: 9999;
+    }
+
+    #customCursor {
+      width: 15px;
+      height: 15px;
+      background: var(--primary);
+      border-radius: 50%;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: var(--bg);
+      font-size: 0.9rem;
+      border-top: 1px solid #ddd;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+
+<div id="scrollBar"></div>
+<div id="customCursor"></div>
+
+<nav>
+  <h2>Saud Brohi</h2>
+  <div class="theme-toggle" onclick="toggleTheme()">🌓</div>
+</nav>
+
+<div class="hero" data-aos="fade-down">
+  <img src="https://i.postimg.cc/B6cCXytv/PROFIL.jpg" class="profile-pic" alt="Saud Brohi">
+  <h1>Hi, I'm Saud — Web Developer & SEO Content Writer</h1>
+  <p><span id="typewriter">I build responsive websites</span></p>
+</div>
+
+<section id="projects" data-aos="fade-up">
+  <h2>Projects</h2>
+  <div class="projects">
+    <div class="project-card">
+      <h3>NovaCraft Studios</h3>
+      <p>HTML, CSS</p>
+      <a href="https://saudbrohi.github.io/NovaCraft-Studios/" target="_blank">View Live</a>
+    </div>
+    <div class="project-card">
+      <h3>Elite Interiors</h3>
+      <p>HTML, CSS</p>
+      <a href="https://saudbrohi.github.io/Elite-Interiors/" target="_blank">View Live</a>
+    </div>
+    <div class="project-card">
+      <h3>LearnNest Academy</h3>
+      <p>HTML, CSS</p>
+      <a href="https://saudbrohi.github.io/learnest-academy/" target="_blank">View Live</a>
+    </div>
+    <div class="project-card">
+      <h3>PulseMotion Agency</h3>
+      <p>HTML, CSS</p>
+      <a href="https://saudbrohi.github.io/pulsemotion-agency/" target="_blank">View Live</a>
+    </div>
+  </div>
+</section>
+
+<section id="skills" data-aos="fade-right">
+  <h2>Skills</h2>
+  <div class="skill"><label>HTML5</label><div class="bar"><span style="width: 90%"></span></div></div>
+  <div class="skill"><label>CSS3</label><div class="bar"><span style="width: 85%"></span></div></div>
+  <div class="skill"><label>SEO Writing</label><div class="bar"><span style="width: 75%"></span></div></div>
+  <div class="skill"><label>Office Automation</label><div class="bar"><span style="width: 80%"></span></div></div>
+  <div class="skill"><label>Graphic Designing</label><div class="bar"><span style="width: 70%"></span></div></div>
+  <div class="skill"><label>Data Entry</label><div class="bar"><span style="width: 85%"></span></div></div>
+</section>
+
+<section class="resume" data-aos="zoom-in">
+  <h2>Resume</h2>
+  <p><strong>Name:</strong> Saud Brohi</p>
+  <p><strong>Location:</strong> Mehar, Sindh, Pakistan</p>
+  <p><strong>Education:</strong> BS IT</p>
+  <p><strong>Experience:</strong> 3+ years</p>
+  <p><strong>Skills:</strong> Web Development, SEO Writing, Office Automation, Graphic Designing, Data Entry</p>
+</section>
+
+<section class="blog" data-aos="fade-left">
+  <h2>Blog</h2>
+  <p>Coming soon with insightful tech & writing content!</p>
+</section>
+
+<section id="contact" data-aos="fade-up">
+  <h2>Contact Me</h2>
+  <p>If you have a project or an idea you'd like to discuss, feel free to drop me a message below. I’ll respond as soon as possible.</p>
+  <form action="https://formspree.io/f/xdkdlerr" method="POST" style="max-width: 600px; margin: auto;">
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+      <input type="text" name="name" placeholder="Full Name" required style="flex:1; padding: 12px; border-radius: 8px; border: 1px solid #ccc;">
+      <input type="email" name="email" placeholder="Email Address" required style="flex:1; padding: 12px; border-radius: 8px; border: 1px solid #ccc;">
+    </div>
+    <br />
+    <textarea name="message" rows="6" placeholder="Your Message" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ccc;"></textarea>
+    <br />
+    <button type="submit" style="padding: 12px 24px; background: var(--primary); border: none; color: white; border-radius: 8px; font-weight: bold; cursor: pointer; transition: background 0.3s;">
+      Send Message
+    </button>
+  </form>
+</section>
+
+<div class="social-icons">
+  <a href="https://www.facebook.com/share/1BpGwdkYY9/" target="_blank">
+    <i class="fab fa-facebook-f"></i>
+  </a>
+  <a href="https://x.com/Saud_Bakhsh_/status/1951645587440275685" target="_blank">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="white" viewBox="0 0 24 24">
+      <path d="M20.07 2H3.93A1.93 1.93 0 0 0 2 3.93v16.14A1.93 1.93 0 0 0 3.93 22h16.14A1.93 1.93 0 0 0 22 20.07V3.93A1.93 1.93 0 0 0 20.07 2Zm-2.89 16.19h-2.16l-3.1-4.27-3.1 4.27H6.66l4.25-5.84-4.04-5.59h2.17l2.87 3.98 2.87-3.98h2.14l-4.02 5.57Z"/>
+    </svg>
+  </a>
+</div>
+
+<footer>
+  &copy; 2025 Saud Brohi | Mehar, Sindh, Pakistan — All Rights Reserved.
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+
+  window.onscroll = () => {
+    const winScroll = document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (winScroll / height) * 100;
+    document.getElementById("scrollBar").style.width = scrolled + "%";
+  };
+
+  function toggleTheme() {
+    document.body.classList.toggle("dark-mode");
+  }
+
+  const words = ["I build responsive websites", "I write SEO-optimized content", "I help brands grow"];
+  const typewriter = document.getElementById("typewriter");
+  let wordIndex = 0;
+
+  function typeEffect(text, i = 0) {
+    if (i < text.length) {
+      typewriter.textContent = text.slice(0, i + 1);
+      setTimeout(() => typeEffect(text, i + 1), 100);
+    } else {
+      setTimeout(() => deleteEffect(text), 1500);
+    }
+  }
+
+  function deleteEffect(text, i = text.length) {
+    if (i > 0) {
+      typewriter.textContent = text.slice(0, i - 1);
+      setTimeout(() => deleteEffect(text, i - 1), 50);
+    } else {
+      wordIndex = (wordIndex + 1) % words.length;
+      typeEffect(words[wordIndex]);
+    }
+  }
+
+  typeEffect(words[wordIndex]);
+
+  const cursor = document.getElementById("customCursor");
+  document.addEventListener("mousemove", e => {
+    cursor.style.top = e.clientY + "px";
+    cursor.style.left = e.clientX + "px";
+  });
+</script>
+</body>
+</html>
